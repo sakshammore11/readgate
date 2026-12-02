@@ -32,25 +32,19 @@ export const RewardModal: React.FC = () => {
     rewardModal;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
       <div
-        className="w-full max-w-md rounded-3xl border p-6 sm:p-7 shadow-2xl text-center space-y-5 rg-glass relative overflow-hidden"
-        style={{
-          borderColor: 'var(--rg-border)',
-          color: 'var(--rg-text)',
-        }}
+        className="w-full max-w-md rounded-[16px] p-6 sm:p-7 shadow-2xl text-center space-y-5 rg-card relative overflow-hidden"
+        style={{ color: 'var(--rg-text)' }}
       >
-        <div
-          className="absolute top-0 inset-x-0 h-1"
-          style={{ background: 'linear-gradient(90deg, #f59e0b, var(--rg-accent-2))' }}
-        />
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shadow-lg">
-          <Gift className="w-8 h-8 text-amber-400" />
+        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
+        <div className="mx-auto w-14 h-14 rounded-[14px] bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shadow-lg">
+          <Gift className="w-7 h-7 text-amber-400" />
         </div>
 
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight">Reward Unlocked!</h2>
-          <p className="text-xs mt-1 font-medium" style={{ color: 'var(--rg-text-muted)' }}>
+          <h2 className="font-display text-2xl font-bold tracking-tight">Reward Unlocked!</h2>
+          <p className="text-xs mt-1 font-mono tabular-nums" style={{ color: 'var(--rg-text-muted)' }}>
             Checkpoint {checkpointPage} passed · Score {score}/{totalQuestions}
           </p>
         </div>
@@ -129,7 +123,7 @@ export const RewardModal: React.FC = () => {
         <button
           type="button"
           onClick={closeRewardModal}
-          className="w-full rounded-xl py-3 text-sm font-bold text-white transition cursor-pointer rg-gradient-btn"
+          className="w-full rounded-[10px] py-3 text-sm font-bold text-white cursor-pointer rg-gradient-btn rg-btn"
         >
           Continue Reading
         </button>

@@ -26,16 +26,8 @@ export const CompletionScreen: React.FC = () => {
 
   return (
     <div className="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-y-auto">
-      <div
-        className="w-full max-w-xl rounded-3xl border p-6 sm:p-9 shadow-2xl text-center space-y-6 rg-glass relative overflow-hidden"
-        style={{
-          borderColor: 'var(--rg-border)',
-        }}
-      >
-        <div
-          className="absolute top-0 inset-x-0 h-1.5"
-          style={{ background: 'linear-gradient(90deg, #10b981, var(--rg-accent), #f59e0b)' }}
-        />
+      <div className="w-full max-w-xl rounded-[16px] p-6 sm:p-9 shadow-2xl text-center space-y-6 rg-card relative overflow-hidden">
+        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent" />
         <div className="mx-auto w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
           <Trophy className="w-9 h-9 text-emerald-500" />
         </div>
@@ -113,7 +105,7 @@ export const CompletionScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => setSidePanelOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-bold text-white cursor-pointer rg-gradient-btn rg-btn"
           >
             <PanelRightOpen className="w-4 h-4" /> Open Reward Shop ({stats.coins} coins)
           </button>

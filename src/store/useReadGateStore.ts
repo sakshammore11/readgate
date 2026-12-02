@@ -48,6 +48,14 @@ import {
 import { evaluateStreakOnLoad, updateStreakOnCompletion } from '../lib/streaks';
 import { playCelebrationSound, playWarningSound, setAmbientSound } from '../lib/audio';
 
+export interface MilestoneToastData {
+  id: number;
+  title: string;
+  subtitle?: string;
+  coinDelta?: number;
+  tone: 'violet' | 'emerald' | 'amber';
+}
+
 export interface RewardModalData {
   checkpointPage: number;
   score: number;
@@ -77,6 +85,7 @@ interface ReadGateState {
   breakActive: boolean;
   warningBanner: string | null;
   sidePanelOpen: boolean;
+  toast: MilestoneToastData | null;
 
   initApp: () => Promise<void>;
   uploadPdf: (file: File) => Promise<void>;
@@ -108,6 +117,9 @@ interface ReadGateState {
   endBreak: () => void;
 
   setSidePanelOpen: (open: boolean) => void;
+  toggleSidePanel: () => void;
+  reopenLaunchpad: () => void;
+  dismissToast: () => void;
   markDeadlineEmailSent: () => void;
 }
 
@@ -126,6 +138,7 @@ export const useReadGateStore = create<ReadGateState>((set, get) => ({
   breakActive: false,
   warningBanner: null,
   sidePanelOpen: false,
+  toast: null,
 
   initApp: async () => {
     if (typeof window !== 'undefined' && window.location.search.includes('reset=1')) {
@@ -386,7 +399,26 @@ export const useReadGateStore = create<ReadGateState>((set, get) => ({
 
     saveDailyProgress(nextProgress);
     saveLifetimeStats(nextStats);
-    set({ daily: nextProgress, stats: nextStats, checkpoint });
+
+    let nextToast: MilestoneToastData | null = get().toast;
+    if (!isViewingPrevious && triggeredCheckpoint === null && !reachedDailyGoal) {
+      const inBlock = nextProgress.pagesReadToday % CHECKPOINT_INTERVAL || CHECKPOINT_INTERVAL;
+      nextToast = {
+        id: Date.now(),
+        title: `Page ${nextProgress.pagesReadToday} logged`,
+        subtitle: `${inBlock}/10 toward next checkpoint`,
+        tone: 'violet',
+      };
+    } else if (reachedDailyGoal) {
+      nextToast = {
+        id: Date.now(),
+        title: '200 Pages Complete!',
+        subtitle: 'Daily gate unlocked',
+        tone: 'emerald',
+      };
+    }
+
+    set({ daily: nextProgress, stats: nextStats, checkpoint, toast: nextToast });
   },
 
   recordViolation: (reason) => {
@@ -504,6 +536,13 @@ export const useReadGateStore = create<ReadGateState>((set, get) => ({
       daily: nextDaily,
       stats: nextStats,
       checkpoint: null,
+      toast: {
+        id: Date.now(),
+        title: `Checkpoint ${checkpoint.blockEndPage} Passed`,
+        subtitle: mysteryDrop.title,
+        coinDelta: totalCoinsEarned,
+        tone: 'emerald',
+      },
       rewardModal: {
         checkpointPage: checkpoint.blockEndPage,
         score,
@@ -600,7 +639,16 @@ export const useReadGateStore = create<ReadGateState>((set, get) => ({
       ],
     };
     saveLifetimeStats(next);
-    set({ stats: next });
+    set({
+      stats: next,
+      toast: {
+        id: Date.now(),
+        title: `Redeemed: ${reward.title}`,
+        subtitle: 'Enjoy your reward!',
+        coinDelta: -reward.cost,
+        tone: 'amber',
+      },
+    });
     return true;
   },
 
@@ -646,6 +694,14 @@ export const useReadGateStore = create<ReadGateState>((set, get) => ({
   endBreak: () => set({ breakActive: false, breakRemainingSeconds: 0 }),
 
   setSidePanelOpen: (open) => set({ sidePanelOpen: open }),
+
+  toggleSidePanel: () => set({ sidePanelOpen: !get().sidePanelOpen }),
+
+  reopenLaunchpad: () => {
+    get().updateSettings({ onboardingCompleted: false });
+  },
+
+  dismissToast: () => set({ toast: null }),
 
   markDeadlineEmailSent: () => {
     const { daily } = get();

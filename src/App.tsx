@@ -11,6 +11,7 @@ import { RewardModal } from './components/RewardModal';
 import { SidePanel } from './components/SidePanel';
 import { BreakOverlay } from './components/BreakOverlay';
 import { CompletionScreen } from './components/CompletionScreen';
+import { MilestoneToast } from './components/MilestoneToast';
 
 export function App() {
   const {
@@ -26,6 +27,7 @@ export function App() {
     goToPreviousPage,
     toggleMute,
     cycleTheme,
+    toggleSidePanel,
     markDeadlineEmailSent,
   } = useReadGateStore();
 
@@ -72,6 +74,7 @@ export function App() {
     onToggleFullscreen: toggleFullscreen,
     onToggleMute: toggleMute,
     onCycleTheme: cycleTheme,
+    onToggleHub: toggleSidePanel,
   });
 
   // Optional accountability email check every 60s when deadline is passed
@@ -134,11 +137,12 @@ export function App() {
       : 28;
 
   return (
-    <div className="min-h-screen h-screen flex flex-col overflow-hidden">
+    <div className="min-h-screen h-screen flex flex-col overflow-hidden rg-noise">
       <TopBar
         isFullscreen={isFullscreen}
         onToggleFullscreen={toggleFullscreen}
         avgSecondsPerPage={avgSecondsPerPage}
+        zenFade={readingActive}
       />
 
       {daily.completedToday ? (
@@ -157,6 +161,7 @@ export function App() {
       <RewardModal />
       <BreakOverlay />
       <SidePanel />
+      <MilestoneToast />
     </div>
   );
 }

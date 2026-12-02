@@ -27,21 +27,18 @@ export const BreakOverlay: React.FC = () => {
   const lofiOn = settings.ambientSound === 'lofi' && !settings.muted;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
       <div
-        className="max-w-md w-full rounded-2xl border p-7 text-center shadow-2xl space-y-5"
-        style={{
-          backgroundColor: 'var(--rg-surface)',
-          borderColor: 'var(--rg-border)',
-          color: 'var(--rg-text)',
-        }}
+        className="max-w-md w-full rounded-[16px] p-7 text-center shadow-2xl space-y-5 rg-card relative overflow-hidden"
+        style={{ color: 'var(--rg-text)' }}
       >
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/40 flex items-center justify-center">
-          <Coffee className="w-7 h-7 text-sky-500" />
+        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+        <div className="mx-auto w-14 h-14 rounded-[14px] bg-sky-500/15 border border-sky-500/35 flex items-center justify-center">
+          <Coffee className="w-7 h-7 text-sky-400" />
         </div>
 
         <div>
-          <h2 className="text-xl font-bold">Guilt-Free Break</h2>
+          <h2 className="font-display text-xl font-bold tracking-tight">Guilt-Free Break</h2>
           <p className="text-xs mt-1" style={{ color: 'var(--rg-text-muted)' }}>
             Reader is paused. It will resume automatically when the timer ends.
           </p>
@@ -60,20 +57,16 @@ export const BreakOverlay: React.FC = () => {
                 muted: false,
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium cursor-pointer"
-            style={{
-              borderColor: 'var(--rg-border)',
-              backgroundColor: 'var(--rg-surface-muted)',
-            }}
+            className="inline-flex items-center gap-2 rounded-[10px] px-4 py-2 text-xs font-medium cursor-pointer rg-card-interactive rg-btn"
           >
-            {lofiOn ? <VolumeX className="w-4 h-4" /> : <Music className="w-4 h-4 text-sky-500" />}
+            {lofiOn ? <VolumeX className="w-4 h-4" /> : <Music className="w-4 h-4 text-sky-400" />}
             {lofiOn ? 'Stop Lo-Fi' : 'Play Lo-Fi Audio'}
           </button>
 
           <button
             type="button"
             onClick={endBreak}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 cursor-pointer"
+            className="rounded-[10px] px-4 py-2 text-xs font-semibold text-white cursor-pointer rg-gradient-btn rg-btn"
           >
             Resume Early
           </button>

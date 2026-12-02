@@ -8,6 +8,7 @@ interface ShortcutHandlers {
   onToggleFullscreen: () => void;
   onToggleMute: () => void;
   onCycleTheme: () => void;
+  onToggleHub: () => void;
 }
 
 export function useKeyboardShortcuts({
@@ -18,6 +19,7 @@ export function useKeyboardShortcuts({
   onToggleFullscreen,
   onToggleMute,
   onCycleTheme,
+  onToggleHub,
 }: ShortcutHandlers) {
   useEffect(() => {
     if (!enabled) return;
@@ -51,10 +53,22 @@ export function useKeyboardShortcuts({
       } else if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
         onCycleTheme();
+      } else if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        onToggleHub();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [enabled, canGoNext, onNext, onPrev, onToggleFullscreen, onToggleMute, onCycleTheme]);
+  }, [
+    enabled,
+    canGoNext,
+    onNext,
+    onPrev,
+    onToggleFullscreen,
+    onToggleMute,
+    onCycleTheme,
+    onToggleHub,
+  ]);
 }

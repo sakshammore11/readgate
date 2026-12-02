@@ -124,27 +124,23 @@ export const CheckpointQuiz: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto">
       <div
-        className="w-full max-w-2xl rounded-3xl border p-6 sm:p-7 shadow-2xl my-8 rg-glass relative overflow-hidden"
-        style={{
-          borderColor: 'var(--rg-border)',
-          color: 'var(--rg-text)',
-        }}
+        className="w-full max-w-2xl rounded-[16px] p-6 sm:p-7 shadow-2xl my-8 rg-card relative overflow-hidden"
+        style={{ color: 'var(--rg-text)' }}
       >
-        <div
-          className="absolute top-0 inset-x-0 h-1"
-          style={{ background: 'linear-gradient(90deg, var(--rg-accent), var(--rg-accent-2))' }}
-        />
+        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-violet-500/60 to-transparent" />
         <div className="flex items-center gap-3.5 mb-5">
           <div
-            className="p-2.5 rounded-2xl text-white shadow-md"
+            className="p-2.5 rounded-[10px] text-white shadow-md"
             style={{ background: 'linear-gradient(135deg, var(--rg-accent), var(--rg-accent-2))' }}
           >
-            <Brain className="w-6 h-6" />
+            <Brain className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight">Checkpoint: {blockLabel}</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">
+              Checkpoint: {blockLabel}
+            </h2>
             <p className="text-xs font-medium" style={{ color: 'var(--rg-text-muted)' }}>
               {fallbackMode
                 ? 'Active Reading Verification'
@@ -242,7 +238,7 @@ export const CheckpointQuiz: React.FC = () => {
               <button
                 type="submit"
                 disabled={!canSubmitFallback}
-                className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+                className="rounded-[10px] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed rg-gradient-btn rg-btn"
               >
                 Verify & Claim Reward
               </button>
