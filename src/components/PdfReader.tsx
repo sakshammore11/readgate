@@ -288,17 +288,16 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
                 {/* Header */}
                 <div className="space-y-2">
                   <div
-                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em]"
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 rg-eyebrow"
                     style={{
                       borderColor: 'var(--rg-border)',
                       backgroundColor: 'var(--rg-surface-muted)',
-                      color: 'var(--rg-text-muted)',
                     }}
                   >
                     <BookOpen className="w-3.5 h-3.5 text-violet-400" />
                     Physical Book Companion
                   </div>
-                  <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight">
+                  <h1 className="rg-card-title text-2xl sm:text-[28px]">
                     {settings.physicalBookTitle}
                   </h1>
                 </div>
@@ -345,13 +344,8 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
                   </svg>
 
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span
-                      className="text-[11px] font-bold uppercase tracking-[0.14em]"
-                      style={{ color: 'var(--rg-text-muted)' }}
-                    >
-                      Page
-                    </span>
-                    <span className="text-[56px] leading-none font-display font-bold tabular-nums my-1.5">
+                    <span className="rg-eyebrow">Page</span>
+                    <span className="rg-physical-page my-2">
                       {daily.currentPageInDoc}
                     </span>
                     {canGoNext ? (
@@ -528,13 +522,13 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
                   <div
                     className={`px-6 sm:px-16 py-8 sm:py-14 ${readingFontClass}`}
                   >
-                    <div className="max-w-[62ch] mx-auto space-y-[1.25em] text-[18px] sm:text-[18.5px] leading-[1.75]">
+                    <div className="mx-auto rg-reader-body">
                       {blocks.map((block, idx) => {
                         if (block.type === 'eyebrow') {
                           return (
                             <p
                               key={idx}
-                              className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] pb-2 border-b"
+                              className="rg-eyebrow pb-3 mb-5 border-b"
                               style={{
                                 color: 'var(--rg-paper-muted)',
                                 borderColor: 'var(--rg-paper-border)',
@@ -548,7 +542,7 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
                           return (
                             <h2
                               key={idx}
-                              className="font-display text-2xl sm:text-[28px] font-bold leading-[1.25] tracking-tight pt-1"
+                              className="rg-reader-title mb-6 pt-1"
                             >
                               {block.text}
                             </h2>
@@ -558,14 +552,16 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
                           return (
                             <aside
                               key={idx}
-                              className="font-sans rounded-r-[12px] border-l-2 border-violet-500 p-4 sm:p-5 space-y-1.5 text-sm leading-[1.6]"
+                              className="font-sans rounded-r-[12px] border-l-2 border-violet-500 p-4 sm:p-5 space-y-1.5 text-[14px] leading-[1.6] mt-6"
                               style={{ backgroundColor: 'var(--rg-paper-callout)' }}
                             >
-                              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.06em] text-violet-500">
+                              <div className="flex items-center gap-1.5 rg-eyebrow text-violet-400">
                                 <Bookmark className="w-3.5 h-3.5" />
                                 <span>{block.title ?? 'Checkpoint Reflection Note'}</span>
                               </div>
-                              <p style={{ color: 'var(--rg-paper-ink)' }}>{block.text}</p>
+                              <p className="!mb-0" style={{ color: 'var(--rg-paper-ink)' }}>
+                                {block.text}
+                              </p>
                             </aside>
                           );
                         }

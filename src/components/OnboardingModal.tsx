@@ -198,7 +198,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
           {/* Eyebrow badge with delicate gradient border + inner shimmer */}
           <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-indigo-500/40 via-violet-400/60 to-fuchsia-500/40 relative overflow-hidden">
             <div
-              className="relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] overflow-hidden"
+              className="relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 rg-eyebrow overflow-hidden"
               style={{ backgroundColor: 'var(--rg-surface-elevated)' }}
             >
               <span
@@ -210,7 +210,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
             </div>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold leading-[1.06]">
+          <h1 className="rg-hero-title">
             Read 200 pages a day.{' '}
             <span
               className="bg-clip-text text-transparent"
@@ -222,10 +222,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
             </span>
           </h1>
 
-          <p
-            className="text-base sm:text-[17px] max-w-[58ch] mx-auto leading-[1.6]"
-            style={{ color: '#A1A1AA' }}
-          >
+          <p className="rg-ui-body text-base sm:text-[16px] max-w-[58ch] mx-auto">
             A distraction-locked reading cockpit for both{' '}
             <strong className="text-white font-semibold">physical books</strong> and{' '}
             <strong className="text-white font-semibold">PDFs</strong>. Anti-skim timers keep you
@@ -261,11 +258,11 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
                     <Icon className={`w-5 h-5 ${p.color}`} />
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-sm">{p.title}</h3>
-                    <p className="text-[11px] font-medium text-zinc-400">{p.subtitle}</p>
+                    <h3 className="rg-card-title text-sm">{p.title}</h3>
+                    <p className="text-[11px] font-mono text-zinc-400">{p.subtitle}</p>
                   </div>
                 </div>
-                <p className="relative text-xs leading-[1.6]" style={{ color: '#A1A1AA' }}>
+                <p className="relative rg-ui-body text-[13px]">
                   {p.detail}
                 </p>
               </button>
@@ -287,7 +284,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
             {/* Left 7 cols */}
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400">
+                <h2 className="rg-eyebrow">
                   1. Choose Your Reading Format
                 </h2>
 
@@ -432,7 +429,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
 
               {/* Step 2: Custom Reward Shop */}
               <div className="space-y-3 pt-1">
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400 flex items-center gap-1.5">
+                <h3 className="rg-eyebrow flex items-center gap-1.5">
                   <Trophy className="w-3.5 h-3.5 text-amber-400" /> 2. Your Custom Reward Shop
                 </h3>
 
@@ -507,7 +504,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onStartReading
             {/* Right 5 cols: Grand Prize & Stakes */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400 flex items-center gap-1.5">
+                <h2 className="rg-eyebrow flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-violet-400" /> 3. Grand Prize & Stakes
                 </h2>
 

@@ -153,12 +153,11 @@ export function computeUnlockablesForPages(totalPagesRead: number): {
   sounds: AmbientSoundId[];
 } {
   const themes: ThemeId[] = ['light', 'dark'];
-  const fonts: FontId[] = ['sans'];
+  const fonts: FontId[] = ['serif', 'sans'];
   const sounds: AmbientSoundId[] = ['none', 'lofi'];
 
   if (totalPagesRead >= 50) {
     themes.push('sepia');
-    fonts.push('serif');
   }
   if (totalPagesRead >= 100) {
     themes.push('midnight');
@@ -186,7 +185,7 @@ export function createInitialLifetimeStats(): LifetimeStats {
     totalQuizzesAttempted: 0,
     badges: [],
     unlockedThemes: ['light', 'dark'],
-    unlockedFonts: ['sans'],
+    unlockedFonts: ['serif', 'sans'],
     unlockedSounds: ['none', 'lofi'],
     customRewards: [
       { id: 'r1', title: 'Chai break', cost: 15 },

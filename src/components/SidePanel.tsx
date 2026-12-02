@@ -144,8 +144,8 @@ export const SidePanel: React.FC = () => {
                 : 'border-amber-500/35 bg-amber-500/[0.06]'
             }`}
           >
-            <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.06em]">
-              <span className="flex items-center gap-1.5 text-amber-400">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 rg-eyebrow text-amber-400">
                 <Trophy className="w-3.5 h-3.5" /> Today’s Grand Reward
               </span>
               {daily.completedToday ? (
@@ -276,7 +276,7 @@ export const SidePanel: React.FC = () => {
               {/* Custom Rewards */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400">
+                  <h3 className="rg-eyebrow">
                     Reward Shop
                   </h3>
                   <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-amber-400 tabular-nums">
@@ -527,7 +527,7 @@ export const SidePanel: React.FC = () => {
             <div className="space-y-5">
               {/* Reading Themes */}
               <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400 mb-2.5">
+                <h3 className="rg-eyebrow mb-2.5">
                   Reading Themes
                 </h3>
                 <div className="grid grid-cols-2 gap-2">
@@ -565,20 +565,22 @@ export const SidePanel: React.FC = () => {
 
               {/* Typography */}
               <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400 mb-2.5">
+                <h3 className="rg-eyebrow mb-2.5">
                   Typography
                 </h3>
                 <div className="grid grid-cols-3 gap-2">
                   {allFonts.map((f) => {
                     const unlocked = stats.unlockedFonts.includes(f.id);
                     const active = settings.font === f.id;
+                    const previewFontClass =
+                      f.id === 'serif' ? 'font-serif' : f.id === 'mono' ? 'font-mono' : 'font-sans';
                     return (
                       <button
                         key={f.id}
                         type="button"
                         disabled={!unlocked}
                         onClick={() => updateSettings({ font: f.id })}
-                        className={`rounded-[10px] border px-2.5 py-2 text-xs font-medium flex flex-col items-center justify-center gap-1 cursor-pointer rg-btn ${
+                        className={`rounded-[10px] border px-2.5 py-2 text-xs font-medium flex flex-col items-center justify-center gap-1 cursor-pointer rg-btn ${previewFontClass} ${
                           active
                             ? 'border-violet-500/80 bg-violet-500/15 text-white'
                             : unlocked
@@ -603,7 +605,7 @@ export const SidePanel: React.FC = () => {
 
               {/* Ambient Sound */}
               <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-zinc-400 mb-2.5">
+                <h3 className="rg-eyebrow mb-2.5">
                   Ambient Sound
                 </h3>
                 <div className="grid grid-cols-2 gap-2">

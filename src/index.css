@@ -2,13 +2,17 @@
 
 @layer base {
   :root {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
     --rg-bg: #f4f4f6;
     --rg-surface: rgba(255, 255, 255, 0.88);
     --rg-surface-elevated: #ffffff;
     --rg-surface-card: #f8f8fa;
     --rg-surface-muted: rgba(15, 23, 42, 0.045);
     --rg-text: #09090b;
-    --rg-text-muted: #52525b;
+    --rg-text-muted: #a1a1aa;
     --rg-border: rgba(9, 9, 11, 0.09);
     --rg-border-hover: rgba(9, 9, 11, 0.16);
     --rg-highlight: rgba(255, 255, 255, 0.8);
@@ -22,8 +26,14 @@
     --rg-paper-muted: #57534e;
     --rg-paper-border: rgba(28, 25, 23, 0.09);
     --rg-paper-callout: rgba(99, 102, 241, 0.06);
+  }
 
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  html,
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-family: var(--font-sans);
   }
 
   [data-theme="dark"] {
@@ -118,22 +128,85 @@
   body {
     background-color: var(--rg-bg);
     color: var(--rg-text);
+    font-family: var(--font-sans);
     transition: background-color 300ms ease, color 300ms ease;
   }
 
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
   .font-display {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   .font-serif {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
   }
 
   .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Strict Flagship Typography Classes */
+.rg-hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.rg-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a1a1aa;
+}
+
+.rg-card-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rg-ui-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.rg-reader-title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.rg-reader-body {
+  font-size: 19px;
+  line-height: 1.75;
+  max-width: 62ch;
+}
+
+.rg-reader-body p {
+  margin-bottom: 1.25em;
+}
+
+.rg-physical-page {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Noise overlay to prevent gradient banding & give matte finish */

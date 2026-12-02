@@ -45,7 +45,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   physicalBookTitle: 'My Physical Book',
   physicalSecondsPerPage: 30,
   theme: 'dark',
-  font: 'sans',
+  font: 'serif',
   ambientSound: 'none',
   muted: false,
   dailyDeadline: '22:00',
